@@ -1,4 +1,63 @@
+# ==============================================================
+#  Solomon's Vault: only pentesting notes are pushed to git
+#
+#  How it works: everything at the vault root is ignored by
+#  default, then specific folders are whitelisted with "!".
+#  -> When you create a new pentesting folder, add a line
+#     "!/<Folder Name>/" in the WHITELIST section below.
+# ==============================================================
+
+# ---------- 1. Ignore everything by default ----------
+/*
+
+# ---------- 2. WHITELIST ----------
+# Repo files
+!/.gitignore
+
+# Pentesting notes (add one line per pentesting folder)
+!/Ressources/
+
+# Shared Obsidian config (theme, core settings, plugin code)
+!/.obsidian/
+
+# ---------- 3. Never push: secrets & personal notes ----------
+/Ressources/API token.md
+
+# Convention: anything private stays local
+**/Private/
+**/*.private.md
+
+# Credentials, keys and VPN configs (HTB/THM .ovpn, SSH keys...)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.ovpn
+id_rsa*
+id_ed25519*
+
+# ---------- 4. Never push: local Obsidian state ----------
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache/
 .trash/
-./Ressources/API token.md
+
+# AI agent plugin: personal chat sessions & local settings
+.obsidian/plugins/agent-client/data.json
+.obsidian/plugins/agent-client/sessions/
+
+# Obsidian Git: backups and local credential helper
+.obsidian/plugins/obsidian-git/*.bak
+.obsidian/plugins/obsidian-git/obsidian_askpass.sh
+
+# ---------- 5. OS / editor junk ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.tmp
