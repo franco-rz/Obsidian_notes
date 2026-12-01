@@ -38,6 +38,23 @@
 *.ovpn
 id_rsa*
 id_ed25519*
+*.keytab
+
+# Pentest loot: dumped hashes, tickets, hives, captures, exam/client data
+**/loot/
+**/Loot/
+*.kirbi
+*.ccache
+ntds.dit
+*.hive
+SAM
+SYSTEM
+SECURITY
+*.pcap
+*.pcapng
+*.cap
+hashes*.txt
+*.hashes
 
 # ---------- 4. Never push: local Obsidian state ----------
 .obsidian/workspace.json
