@@ -4,70 +4,66 @@ source: https://portal.offsec.com/courses/pen-200-44065/learning/report-writing-
 ---
 # Technical Summary (Pentest Report)
 
-**PEN-200 → Report Writing for Penetration Testers → Writing Effective Technical Penetration Testing Reports → Technical Summary**
+**PEN-200 → 5. Report Writing for Penetration Testers → 5.2 Writing Effective Technical Penetration Testing Reports → 5.2.5 Technical Summary**
 https://portal.offsec.com/courses/pen-200-44065/learning/report-writing-for-penetration-testers-38648/writing-effective-technical-penetration-testing-reports-38715/technical-summary-38660
 
 Related: [[Ressources]] · [[RoE]]
 
 ## Where it sits in the report
-1. Executive Summary (for management, non-technical)
-2. Testing Environment Considerations
-3. **Technical Summary** ← this section
-4. Technical Findings & Recommendations (each vulnerability in detail, with steps to reproduce)
-5. Appendices / Further Information / References
+1. **Executive Summary** (5.2.3): for management. Covers scope, timeframe, RoE, trends, and what the client did well.
+2. **Testing Environment Considerations** (5.2.4): the first section of the full report. Lists limitations or extenuating circumstances (positive / neutral / negative outcome).
+3. **Technical Summary** (5.2.5) ← this section
+4. **Technical Findings and Recommendations** (5.2.6): full technical details of each finding, usually in a table. Includes evidence, steps to replicate, and remediation.
+5. **Appendices, Further Information, and References** (5.2.7)
 
 ## What it is
-The Technical Summary is a **list of all the key findings**, each with a short **summary and recommendation**, written for a **technical reader** (sysadmins, security team, developers).
+> "A list of all the key findings in the report, written out with a summary and recommendation for a technical person, like a security architect, to briefly learn what needs to be done."
 
-It sits between the Executive Summary and the detailed findings:
-- **Executive Summary:** business risk in plain language.
-- **Technical Summary:** what's broken, at a glance, in technical terms.
-- **Technical Findings:** host-by-host and vuln-by-vuln detail, with proof.
+- **Audience:** a technical reader (e.g., a **security architect**). This matches the course's second audience: technical staff who implement the fixes (5.2.2).
+- **Content:** **all key findings**, each with a **summary** and a **recommendation**.
+- **Goal:** let the reader *briefly* learn what needs to be done. The full details belong in *Technical Findings and Recommendations*.
 
-A technical reader should be able to read **only this section** and understand the main weaknesses and what to fix first.
+## Group findings into common areas
+Findings are grouped by **common area**, not in the order they were found.
+> Example from the course: all weak account password issues are grouped together, **regardless of the testing timeline**.
 
-## How to write it
-- **Group findings by common area** (root cause / theme), not by host. This shows *systemic* problems (e.g., "patching is broken across the board") instead of a scattered list of CVEs.
-- For each group, write a **short paragraph** covering:
-  - **What** was found (and roughly where)
-  - **Why it matters** (impact: code execution, data theft, DoS, privilege escalation…)
-  - **What to do** (high-level remediation; the detailed fix goes in Technical Findings)
-- Stay concise. No exploitation steps or screenshots here.
+Example structure given in the course:
+1. User and Privilege Management
+2. Architecture
+3. Authorization
+4. Patch Management
+5. Integrity and Signatures
+6. Authentication
+7. Access Control
+8. Audit, Log Management and Monitoring
+9. Traffic and Data Encryption
+10. Security Misconfigurations
 
-### Typical groupings
+## Example: Patch Management (Listing 8)
+> **4. Patch Management**
+> Windows and Ubuntu operating systems that are not up to date were identified. These are shown to be vulnerable to publicly-available exploits and could result in malicious execution of code, theft of sensitive information, or cause denial of services which may impact the infrastructure. Using outdated applications increases the possibility of an intruder gaining unauthorized access by exploiting known vulnerabilities. Patch management ought to be improved and updates should be applied in conjunction with change management.
 
-| Area | Examples of issues |
+How the example is built:
+
+| Part | In the example |
 | --- | --- |
-| User & Privilege Management | Excessive rights, shared/default accounts, weak password policy, no MFA |
-| Architecture | Flat network, no segmentation, internal services exposed to the perimeter |
-| Authorization | Broken access control, IDOR, horizontal/vertical privilege escalation |
-| Patch Management | Outdated OS/software with public exploits, end-of-life systems |
-| Integrity & Signatures | Unsigned code/packages, weak hashes (MD5/SHA-1), tampering possible |
-| Authentication | Weak/cleartext creds, credential reuse, missing lockout |
-| Access Control | Over-permissive shares/files/ACLs |
-| Audit / Log Management | Attacks not logged or detected |
-| Traffic & Data Encryption | Cleartext protocols, weak TLS, unencrypted sensitive data |
-| Security Misconfigurations | Default configs, unnecessary services, verbose errors |
+| What was found | Out-of-date Windows and Ubuntu systems |
+| Impact | Public exploits → code execution, theft of sensitive info, DoS, unauthorized access |
+| Recommendation | Improve patch management; apply updates in conjunction with change management |
 
-### Example entry (style used in the course)
-> **Patch Management**
-> Windows and Ubuntu operating systems that are not up to date were identified. These are vulnerable to publicly available exploits and could result in malicious code execution, theft of sensitive information, or denial of service impacting the infrastructure. Outdated applications increase the chance of an intruder gaining unauthorized access through known vulnerabilities. Patch management should be improved, and updates should be applied in conjunction with change management.
+## End with a risk heat map
+> "The section should finish with a risk heat map based on vulnerability severity adjusted as appropriate to the client's context, and as agreed upon with a client security risk representative if possible."
 
-## Risk heat map
-End the section with a **risk heat map** based on the **severity** of the vulnerabilities:
-- Severity should be **adjusted to the client's context** (a "High" CVE on an isolated test box may be lower risk for this client).
-- Ideally **agreed upon with a client security/risk representative**.
-- Gives the reader an instant visual of where the risk concentrates (Likelihood × Impact).
+- Base it on **vulnerability severity**.
+- **Adjust** severity to the **client's context**.
+- If possible, **agree on it with a client security risk representative**.
 
-| Impact ↓ / Likelihood → | Low | Medium | High |
-| --- | --- | --- | --- |
-| **High** | Medium | High | Critical |
-| **Medium** | Low | Medium | High |
-| **Low** | Info | Low | Medium |
+Context from the rest of the module:
+- **Technical severity ≠ business risk** (5.2.6). A vulnerability score only reflects technical severity, even when adjusted for likelihood. To reflect business risk, work with the client's risk team.
+- **Same finding, different risk** (5.2.1). A missing patch at a hospital (Client A) might be handled by isolating devices on their own subnet. At a bank (Client B), the same missing patch could be a foothold and may need to be reported as **critical**.
 
 ## Key takeaways
-- Audience: **technical staff**, not executives.
-- **All key findings**, each with a summary and recommendation.
-- **Group by theme** to expose root causes.
-- **Brief**: details belong in *Technical Findings & Recommendations*.
-- **Finish with a context-adjusted risk heat map.**
+- A list of **all key findings**, each with a **summary + recommendation**.
+- Written for a **technical person** (e.g., a security architect) to **briefly** learn what needs to be done.
+- **Group findings by common area**, regardless of the testing timeline.
+- **Finish with a risk heat map**, adjusted to the client's context and ideally agreed upon with the client's risk representative.
