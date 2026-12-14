@@ -7,7 +7,7 @@ source: https://portal.offsec.com/courses/pen-200-44065/learning/report-writing-
 **PEN-200 → 5. Report Writing for Penetration Testers → 5.2 Writing Effective Technical Penetration Testing Reports → 5.2.5 Technical Summary**
 https://portal.offsec.com/courses/pen-200-44065/learning/report-writing-for-penetration-testers-38648/writing-effective-technical-penetration-testing-reports-38715/technical-summary-38660
 
-Related: [[Ressources]] · [[RoE]]
+Up: [[Reporting]] · Related: [[RoE]]
 
 ## Where it sits in the report
 1. **Executive Summary** (5.2.3): for management. Covers scope, timeframe, RoE, trends, and what the client did well.

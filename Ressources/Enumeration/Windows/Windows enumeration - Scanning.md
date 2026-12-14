@@ -1,3 +1,8 @@
+---
+tags: [enumeration, windows, powershell, port-scan]
+---
+Up: [[Enumeration]] · Related: [[Nmap scan one line]]
+
 # PowerShell TCP Port Scan (no tools needed)
 
 ```powershell

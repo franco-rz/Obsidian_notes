@@ -1,3 +1,8 @@
+---
+tags: [enumeration, nmap, port-scan]
+---
+Up: [[Enumeration]] · Related: [[One line scripts]] · [[Windows enumeration - Scanning]]
+
 ```bash
 for p in $(seq 65535 -1 1); do
       nmap -p "$p" -Pn -n 192.168.103.52

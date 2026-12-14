@@ -1,3 +1,8 @@
+---
+tags: [enumeration, nmap, nse, web]
+---
+Up: [[Enumeration]] · Related: [[Nmap scan one line]]
+
 ```bash
 nmap -iL targets.txt -p 80,443 --script http-headers --script-args http-headers.path=/index.html
 ```
